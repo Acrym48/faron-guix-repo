@@ -15,7 +15,7 @@
   (string-prefix? "aarch64"
                   (or (%current-target-system) (%current-system))))
 
-(define %opencode-version "2.4.3")
+(define %opencode-version "2.4.4")
 (define %claude-code-version "2.1.334")
 (define %antigravity-version "1.5.21")
 (define %qwen-code-version "0.29.2")
@@ -37,14 +37,14 @@
                "https://registry.npmjs.org/@opencode/cli-linux-arm64/-/"
                "cli-linux-arm64-" version ".tgz"))
          (sha256
-          (base32 "18s12xqns04qn59z2cg11xbpskpy1a4mcjkzccpr00rl5h2hwcdn")))
+          (base32 "0iadq1wckh5v4d00jzh5y3yrqvfxl7jm4r00ldb8xkl13sjpsbs4")))
         (origin
          (method url-fetch)
          (uri (string-append
                "https://registry.npmjs.org/@opencode/cli-linux-x64-baseline/-/"
                "cli-linux-x64-baseline-" version ".tgz"))
          (sha256
-          (base32 "1q3spa4m7m4lnqd8jwf91qgzsx3k10pnrymj7h5khx59w7sdab40")))))
+          (base32 "10j57pz6vbj8mrxgx66bmml9pgnk667k8znsd2j90y85wrd11v8f")))))
    (build-system gnu-build-system)
    (native-inputs (list patchelf))
    (inputs (list bash glibc (list gcc-14 "lib")))
