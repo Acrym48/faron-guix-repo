@@ -18,7 +18,7 @@
 (define %opencode-version "2.4.4")
 (define %claude-code-version "2.1.335")
 (define %antigravity-version "1.5.22")
-(define %qwen-code-version "0.29.2")
+(define %qwen-code-version "0.29.3")
 (define %kimi-code-version "2.8.1")
 
 ;; Prebuilt glibc binary from the npm registry (opencode.ai install script
@@ -224,14 +224,14 @@ debug, and ship code from the terminal.")
                "https://github.com/QwenLM/qwen-code/releases/download/v"
                version "/qwen-code-linux-arm64.tar.gz"))
          (sha256
-          (base32 "15p9fxz9ar2fm3px5hwpr4vvvpcg3lgyph98h6x206i0qsjn8n8d")))
+          (base32 "0wwh22chfxk22gq64rh8nh7lxpwxw0yyc6ypir100xyiq6zf1r8x")))
         (origin
          (method url-fetch)
          (uri (string-append
                "https://github.com/QwenLM/qwen-code/releases/download/v"
                version "/qwen-code-linux-x64.tar.gz"))
          (sha256
-          (base32 "134h6chbpvzajsggy9jk096rpjsv3wm0aqlg03v92cvv8a98hnwb")))))
+          (base32 "09a2yc675rz140lfw3mnl3q58yn46gy43mgczc7pxvnfn78d8gq8")))))
    (build-system gnu-build-system)
    (native-inputs (list patchelf))
    (inputs (list glibc (list gcc-14 "lib")))
