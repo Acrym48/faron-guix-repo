@@ -17,7 +17,7 @@
 
 (define %opencode-version "2.4.6")
 (define %claude-code-version "2.1.339")
-(define %antigravity-version "1.5.25")
+(define %antigravity-version "1.5.26")
 (define %qwen-code-version "0.29.6")
 (define %kimi-code-version "2.9.0")
 
@@ -165,14 +165,14 @@ read and edit your code, run commands, and delegate subtasks to subagents.")
                "https://github.com/google-antigravity/antigravity-cli/"
                "releases/download/" version "/agy_cli_linux_arm64.tar.gz"))
          (sha256
-          (base32 "05cizcxv0c7srnmvm3nag9cr530kb26cnzjnc8yndlfqf9c29cmh")))
+          (base32 "1rk1hld8wqwb7yh3bm2rqh2fsqw42y8gb7fnblb1l1788f26rkkm")))
         (origin
          (method url-fetch)
          (uri (string-append
                "https://github.com/google-antigravity/antigravity-cli/"
                "releases/download/" version "/agy_cli_linux_x64.tar.gz"))
          (sha256
-          (base32 "043j45ffqj2cmcvakpqwv1mrqkhsj9fslb1mzzfi97lway5h4ihv")))))
+          (base32 "1c4hbww3ridhfqrx49fklf9js6ng4k2vgpk5h885ysamvdmip76q")))))
    (build-system gnu-build-system)
    (native-inputs (list patchelf))
    (inputs (list glibc))
