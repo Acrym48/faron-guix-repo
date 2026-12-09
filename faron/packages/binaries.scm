@@ -16,7 +16,7 @@
                   (or (%current-target-system) (%current-system))))
 
 (define %yazi-version "26.9.1")
-(define %codebase-memory-mcp-version "0.12.1")
+(define %codebase-memory-mcp-version "0.13.0")
 
 ;; Prebuilt Rust binary from GitHub Releases; glibc interpreter and rpath are
 ;; set to find libc and libgcc_s.so.1 from the Guix store.
@@ -101,14 +101,14 @@ async I/O.")
                "https://github.com/DeusData/codebase-memory-mcp/releases/download/v"
                version "/codebase-memory-mcp-linux-arm64-portable.tar.gz"))
          (sha256
-          (base32 "0crmlpv29308d21pdlr6mw0s12f185w9ybhw80f156ypiia1y3zd")))
+          (base32 "0n7502invfw37l9ha3wzz8j9468xvzmbfss1b8nb72wqly5z96j9")))
         (origin
          (method url-fetch)
          (uri (string-append
                "https://github.com/DeusData/codebase-memory-mcp/releases/download/v"
                version "/codebase-memory-mcp-linux-amd64-portable.tar.gz"))
          (sha256
-          (base32 "1h9nvqsal2jnx91q4i2p1wm5dip2si477kw4rj7ff0a30r0h6gcc")))))
+          (base32 "10bn9ihribzpkpljh7h0wnwrgh68z4h5ifncqmzj7fcxl4aslpqx")))))
    (build-system gnu-build-system)
    (arguments
     (list
