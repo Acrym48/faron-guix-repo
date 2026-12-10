@@ -19,7 +19,7 @@
 (define %claude-code-version "2.1.345")
 (define %antigravity-version "1.5.28")
 (define %qwen-code-version "0.29.9")
-(define %kimi-code-version "2.9.1")
+(define %kimi-code-version "2.10.0")
 
 ;; Prebuilt glibc binary from the npm registry (opencode.ai install script
 ;; scheme); ELF interpreter is patched to the glibc loader from the Guix
@@ -283,8 +283,7 @@ with agentic features like auto-memory, skills, subagents and MCP support.")
 ;; Prebuilt native binary from Moonshot AI's release server (SEA bundle, needs
 ;; libstdc++.so.6 at runtime). The installer fetches the version from /latest
 ;; and the file from /binaries/<version>/manifest.json; we pin the version and
-;; patch the ELF interpreter to the Guix glibc loader.
-(define-public kimi-code
+;; patch the ELF interpreter to the Guix glibc loader.(define-public kimi-code
   (package
    (name "kimi-code")
    (version %kimi-code-version)
@@ -297,7 +296,7 @@ with agentic features like auto-memory, skills, subagents and MCP support.")
                version "/kimi-code-linux-arm64"))
          (file-name (string-append "kimi-code-" version))
          (sha256
-          (base32 "0dkjarv870yq1ka6pyh9n6agqn69fyx4rgln9vx5v7j7xb61jj44")))
+          (base32 "1nd838zzaarjwvs5kffb8hkz0m8x1m966irilly7fam0gkpxap74")))
         (origin
          (method url-fetch)
          (uri (string-append
@@ -305,7 +304,7 @@ with agentic features like auto-memory, skills, subagents and MCP support.")
                version "/kimi-code-linux-x64"))
          (file-name (string-append "kimi-code-" version))
          (sha256
-          (base32 "1vksv3bf9j5cs8rcawzigmyvmnrz77yc4xv7pbz0ijdszv9q51i3")))))
+          (base32 "051v10c3jabij392x6zxziwhyqm31d6k2rwx79z92zsx7c8l2nh6")))))
    (build-system gnu-build-system)
    (native-inputs (list patchelf))
    (inputs (list glibc (list gcc-14 "lib")))
@@ -347,4 +346,4 @@ with agentic features like auto-memory, skills, subagents and MCP support.")
     "Kimi Code is a coding agent from Moonshot AI that helps you write code
 from the terminal, built as a native single-executable bundle.")
    (home-page "https://kimi.com")
-   (license (license:non-copyleft "https://kimi.com"))))
+   (license (license:non-copyleft "https://kimi.com")))))
