@@ -18,7 +18,7 @@
 (define %opencode-version "2.5.1")
 (define %claude-code-version "2.1.346")
 (define %antigravity-version "1.5.30")
-(define %qwen-code-version "0.29.9")
+(define %qwen-code-version "0.29.10")
 (define %kimi-code-version "2.10.0")
 
 ;; Prebuilt glibc binary from the npm registry (opencode.ai install script
@@ -211,8 +211,7 @@ debug, and ship code from the terminal.")
 ;; Prebuilt bundle from GitHub Releases. The tarball ships its own Node.js
 ;; runtime; the 'qwen' launcher script execs it with lib/cli-entry.js. We keep
 ;; the tree in place and patch the bundled Node interpreter/rpath to the Guix
-;; store.
-(define-public qwen-code
+;; store.(define-public qwen-code
   (package
    (name "qwen-code")
    (version %qwen-code-version)
@@ -224,14 +223,14 @@ debug, and ship code from the terminal.")
                "https://github.com/QwenLM/qwen-code/releases/download/v"
                version "/qwen-code-linux-arm64.tar.gz"))
          (sha256
-          (base32 "1h2sly0ymnz2ipwk96l5dfksv9469mvmnyrhk6k5hlz77w8j7cd3")))
+          (base32 "0qinmy3z3yfwafdkqima1acsbaf7mmpv3bpk6ai1yvsws5mp2xn1")))
         (origin
          (method url-fetch)
          (uri (string-append
                "https://github.com/QwenLM/qwen-code/releases/download/v"
                version "/qwen-code-linux-x64.tar.gz"))
          (sha256
-          (base32 "00bk25wwrsrx1sag0rqry1ibw7rmkf59axk3zbf6dfkdfkr1g77h")))))
+          (base32 "108h7f7khnsl7xm3pgjdry4azi9n97i23rz6y10xjd8ghi9jmka3")))))
    (build-system gnu-build-system)
    (native-inputs (list patchelf))
    (inputs (list glibc (list gcc-14 "lib")))
@@ -283,7 +282,7 @@ with agentic features like auto-memory, skills, subagents and MCP support.")
 ;; Prebuilt native binary from Moonshot AI's release server (SEA bundle, needs
 ;; libstdc++.so.6 at runtime). The installer fetches the version from /latest
 ;; and the file from /binaries/<version>/manifest.json; we pin the version and
-;; patch the ELF interpreter to the Guix glibc loader.(define-public kimi-code
+;; patch the ELF interpreter to the Guix glibc loader..(define-public kimi-code
   (package
    (name "kimi-code")
    (version %kimi-code-version)
