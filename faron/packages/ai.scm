@@ -16,7 +16,7 @@
                   (or (%current-target-system) (%current-system))))
 
 (define %opencode-version "2.5.1")
-(define %claude-code-version "2.1.346")
+(define %claude-code-version "2.1.347")
 (define %antigravity-version "1.5.30")
 (define %qwen-code-version "0.29.10")
 (define %kimi-code-version "2.10.0")
@@ -105,7 +105,7 @@ write code in your terminal, IDE, or desktop.")
                version "/linux-arm64/claude"))
          (file-name (string-append "claude-" version))
          (sha256
-          (base32 "1ywy5xni6zyyv1qfa82lxlxv8zvz023z3dxfrqi16pbci0mmlpns")))
+          (base32 "0x28qdjxg45gh85m928pnmpknw9gm82z8bmjpygf0kwbp5fw6jyy")))
         (origin
          (method url-fetch)
          (uri (string-append
@@ -113,7 +113,7 @@ write code in your terminal, IDE, or desktop.")
                version "/linux-x64/claude"))
          (file-name (string-append "claude-" version))
          (sha256
-          (base32 "01hd48623dj3f6ki0868ka858n1j2pm493dvhma1lxbk3gnznvdp")))))
+          (base32 "1fag77f6rj8km2hdfz5m03cqd8hshzhrgf31q556isx69jcylkjf")))))
    (build-system gnu-build-system)
    (native-inputs (list patchelf))
    (inputs (list glibc))
