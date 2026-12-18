@@ -17,9 +17,9 @@
 
 (define %opencode-version "2.6.4")
 (define %claude-code-version "2.1.352")
-(define %antigravity-version "1.5.32")
+(define %antigravity-version "1.6.0")
 (define %qwen-code-version "0.29.10")
-(define %kimi-code-version "2.10.0")
+(define %kimi-code-version "2.10.1")
 
 ;; Prebuilt glibc binary from the npm registry (opencode.ai install script
 ;; scheme); ELF interpreter is patched to the glibc loader from the Guix
@@ -153,7 +153,7 @@ read and edit your code, run commands, and delegate subtasks to subagents.")
 
 ;; Prebuilt Go binary from Google's auto-updater manifest; installed as 'agy'.
 ;; The self-updating binary checks for new versions during regular runs.
-(define-public antigravity
+((define-public antigravity
   (package
    (name "antigravity")
    (version %antigravity-version)
@@ -211,7 +211,7 @@ debug, and ship code from the terminal.")
 ;; Prebuilt bundle from GitHub Releases. The tarball ships its own Node.js
 ;; runtime; the 'qwen' launcher script execs it with lib/cli-entry.js. We keep
 ;; the tree in place and patch the bundled Node interpreter/rpath to the Guix
-;; store.(define-public qwen-code
+;; store.define-public qwen-code
   (package
    (name "qwen-code")
    (version %qwen-code-version)
@@ -295,7 +295,7 @@ with agentic features like auto-memory, skills, subagents and MCP support.")
                version "/kimi-code-linux-arm64"))
          (file-name (string-append "kimi-code-" version))
          (sha256
-          (base32 "1nd838zzaarjwvs5kffb8hkz0m8x1m966irilly7fam0gkpxap74")))
+          (base32 "1qvavhhkd07sm7ymi3i9rhmx5zzz3ygrlgngn62h1bfpxx4b69lq")))
         (origin
          (method url-fetch)
          (uri (string-append
@@ -303,7 +303,7 @@ with agentic features like auto-memory, skills, subagents and MCP support.")
                version "/kimi-code-linux-x64"))
          (file-name (string-append "kimi-code-" version))
          (sha256
-          (base32 "051v10c3jabij392x6zxziwhyqm31d6k2rwx79z92zsx7c8l2nh6")))))
+          (base32 "1idfifsjc454x9vl78h0h6gzfrrw97788sq2jbil8iaia3z1kg80")))))
    (build-system gnu-build-system)
    (native-inputs (list patchelf))
    (inputs (list glibc (list gcc-14 "lib")))
