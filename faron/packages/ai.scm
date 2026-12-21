@@ -17,9 +17,9 @@
 
 (define %opencode-version "2.6.6")
 (define %claude-code-version "2.1.353")
-(define %antigravity-version "1.6.0")
+(define %antigravity-version "1.6.1")
 (define %qwen-code-version "0.29.10")
-(define %kimi-code-version "2.10.1")
+(define %kimi-code-version "2.10.2")
 
 ;; Prebuilt glibc binary from the npm registry (opencode.ai install script
 ;; scheme); ELF interpreter is patched to the glibc loader from the Guix
@@ -295,7 +295,7 @@ with agentic features like auto-memory, skills, subagents and MCP support.")
                version "/kimi-code-linux-arm64"))
          (file-name (string-append "kimi-code-" version))
          (sha256
-          (base32 "1qvavhhkd07sm7ymi3i9rhmx5zzz3ygrlgngn62h1bfpxx4b69lq")))
+          (base32 "008pax9w6dc51rzgvs8x27j4d7k8yk0pmq1d8z5wdmvyb2dll16w")))
         (origin
          (method url-fetch)
          (uri (string-append
@@ -303,7 +303,7 @@ with agentic features like auto-memory, skills, subagents and MCP support.")
                version "/kimi-code-linux-x64"))
          (file-name (string-append "kimi-code-" version))
          (sha256
-          (base32 "1idfifsjc454x9vl78h0h6gzfrrw97788sq2jbil8iaia3z1kg80")))))
+          (base32 "1i0j4gmd5y1z2y83z54kggchkl8v20bcnv78yilakpppiialpzrf")))))
    (build-system gnu-build-system)
    (native-inputs (list patchelf))
    (inputs (list glibc (list gcc-14 "lib")))
