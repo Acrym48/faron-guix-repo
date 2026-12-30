@@ -18,7 +18,7 @@
 
 ;; The release tarball and the matching offline vendor tarball share versions,
 ;; so keep it in one place.
-(define %driftwm-version "0.24.0")
+(define %driftwm-version "0.25.0")
 
 ;; Upstream publishes a vendored-deps tarball with every release (see "Offline
 ;; build" in its README).  It carries `vendor/' plus the `.cargo/config.toml'
@@ -32,7 +32,7 @@
                        %driftwm-version "/driftwm-" %driftwm-version
                        "-vendor.tar.xz"))
    (sha256
-    (base32 "1wggw40kqf37c29d2h47lq4xjpgx35jii8s6c33idaxhxcpghl02"))))
+    (base32 "0938dj5npx3ybqjzxykw0xa44jxpm6kj14f4wm6359h3z1vlhasg"))))
 
 (define-public driftwm
   (package
@@ -45,7 +45,7 @@
                          version ".tar.gz"))
      (file-name (string-append name "-" version ".tar.gz"))
      (sha256
-      (base32 "0diigzks8g8mgzcg861fs3fl4nsk64q59mz4im4i8f0x5gcsn8cl"))))
+      (base32 "10as36xhnkad2gv1fs26bhw0q4jfcf7mqdv38www2jyi2a4arq1q"))))
    (build-system gnu-build-system)
    (arguments
     (list
